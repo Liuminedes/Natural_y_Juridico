@@ -1,0 +1,65 @@
+.whatsappBtn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: var(--z-toast);
+  width: 58px;
+  height: 58px;
+  background: #25D366;
+  color: var(--blanco);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  transition: all var(--transition-base);
+  text-decoration: none;
+}
+
+.whatsappBtn:hover {
+  background: #1da851;
+  transform: scale(1.1) translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.5);
+}
+
+.whatsappBtn:hover .tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  background: var(--carbon);
+  color: var(--crema);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: all var(--transition-base);
+  pointer-events: none;
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right: none;
+  border-left-color: var(--carbon);
+}
+
+@media (max-width: 480px) {
+  .whatsappBtn {
+    bottom: 20px;
+    right: 20px;
+    width: 52px;
+    height: 52px;
+  }
+  .tooltip { display: none; }
+}
